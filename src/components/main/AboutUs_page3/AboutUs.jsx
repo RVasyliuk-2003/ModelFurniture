@@ -8,7 +8,7 @@ import thry from "./Images/freeDelivery.png";
 const AboutUs = () => {
   return (
     <>
-      <section>
+      <section id="about" data-reveal>
         <div className="mainBoxAboutUs all_width">
           <div className="relativeDiv">
             

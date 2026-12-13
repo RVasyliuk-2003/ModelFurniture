@@ -9,12 +9,12 @@ const WeHelp1 = () => {
 
   return (
     <>
-      <section>
+      <section id="home">
         <div className="mainBox all_width">
-          <img src={img1} alt="#" />
+          <img className="heroImageReveal" src={img1} alt="#" />
 
           <div className="rigthInfoBox">
-            <div className="rigthInfoBox_children">
+            <div className="rigthInfoBox_children heroTextReveal">
               <h1>We Help You Make Modern Furniture</h1>
               <p>
                 All of our furniture uses the best materials and <br />

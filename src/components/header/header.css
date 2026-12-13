@@ -2,87 +2,388 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 32px;
+  margin: 32px 0 30px;
+}
 
-  margin: 44px 0px 30px 0px;
+.brandMark {
+  color: #244d4d;
+  font-size: 26px;
+  font-weight: 750;
+  letter-spacing: -0.06em;
+  text-decoration: none;
+  white-space: nowrap;
+}
 
-  > p {
-    font-size: 24px;
-  }
+.brandMark span {
+  color: #e69b45;
 }
 
 .headerLink_ul {
   display: flex;
-  gap: 50px;
+  align-items: center;
+  gap: clamp(24px, 4vw, 52px);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
 
-  > li {
-    list-style: none;
-  }
+.headerLink_ul a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #282828;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 180ms ease;
+}
 
-  > li > a {
-    text-decoration: none;
-    color: black;
-    font-size: 16px;
-  }
+.headerLink_ul a::after {
+  position: absolute;
+  right: 0;
+  bottom: 5px;
+  left: 0;
+  height: 2px;
+  background: #244d4d;
+  content: "";
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 180ms ease;
+}
+
+.headerLink_ul a:hover,
+.headerLink_ul a:focus-visible {
+  color: #244d4d;
+}
+
+.headerLink_ul a:hover::after,
+.headerLink_ul a:focus-visible::after {
+  transform: scaleX(1);
 }
 
 .rightNaviBtn {
+  position: relative;
   display: flex;
-  gap: 30px;
-
-  > button {
-    background: transparent;
-    border: none;
-  }
-
-  > button > img {
-    max-width: 24px;
-    width: 100%;
-  }
+  align-items: center;
+  gap: 12px;
 }
 
-.headBurger {
-  position: absolute;
-  top: 20px;
-  right: 0px;
-  z-index: 2;
-
-  display: flex;
-  justify-content: space-between;
-  background-color: rgb(113, 113, 113);
-
-  width: 100px;
-  height: 300px;
-  border-radius: 5px;
-  padding: 10px;
-  box-sizing: border-box;
-
-  > ul {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-    > li > a {
-      color: white;
-    }
-  }
-
-  > button {
-    width: 20px;
-    height: 20px;
-  }
+.rightNaviBtn > button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
 }
 
-.headBurgerClosest {
+.rightNaviBtn > button > img,
+.rightNaviBtn > button > svg {
+  display: block;
+  width: 22px;
+  height: 22px;
+}
+
+.rightNaviBtn > button > svg,
+.mobileMenuClose svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.8;
+}
+
+.rightNaviBtn > .menuToggle,
+.mobileMenuLayer {
   display: none;
+}
+
+.searchPopover {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  z-index: 30;
+  width: min(380px, calc(100vw - 32px));
+  padding: 22px;
+  border: 1px solid #e3e9e6;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 18px 48px rgb(22 48 48 / 18%);
+  box-sizing: border-box;
+  animation: searchPopoverIn 220ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.headingSearchForm label {
+  display: block;
+  margin-bottom: 10px;
+  color: #647777;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.headingSearchForm input {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 14px;
+  border: 1px solid #dfe5e2;
+  border-radius: 10px;
+  outline: none;
+  color: #193d3d;
+  font: inherit;
+  box-sizing: border-box;
+}
+
+.headingSearchForm input:focus {
+  border-color: #244d4d;
+  box-shadow: 0 0 0 3px rgb(36 77 77 / 12%);
+}
+
+.headingSearchResults {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: min(320px, 50vh);
+  margin: 12px 0 0;
+  padding: 0;
+  overflow: auto;
+  list-style: none;
+}
+
+.headingSearchResults button {
+  display: flex;
+  width: 100%;
+  min-height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 9px;
+  background: transparent;
+  color: #244d4d;
+  text-align: left;
+  cursor: pointer;
+}
+
+.headingSearchResults button:hover {
+  background: #f1f5f2;
+}
+
+.headingSearchEmpty {
+  margin: 12px 2px 0;
+  color: #71817e;
+  font-size: 14px;
+}
+
+@keyframes searchPopoverIn {
+  from { opacity: 0; transform: translateY(-6px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (max-width: 900px) {
+  .mainHeader {
+    gap: 20px;
+  }
+
+  .headerLink_ul {
+    gap: 22px;
+  }
 }
 
 @media (max-width: 700px) {
   .mainHeader {
-    justify-content: center;
-    gap: 30px;
+    margin: 12px 0 20px;
   }
 
   .headerLink_ul {
     display: none;
+  }
+
+  .rightNaviBtn {
+    gap: 8px;
+  }
+
+  .rightNaviBtn > .menuToggle {
+    display: grid;
+    color: #fff;
+    background: #244d4d !important;
+    box-shadow: 0 5px 14px rgb(36 77 77 / 20%);
+  }
+
+  .menuToggle:hover {
+    background: #183d3d !important;
+  }
+
+  .mobileMenuLayer {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: block;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .mobileMenuLayer.isOpen {
+    pointer-events: auto;
+    visibility: visible;
+  }
+
+  .mobileMenuBackdrop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: rgb(13 27 27 / 48%);
+    opacity: 0;
+    transition: opacity 260ms ease;
+    cursor: default;
+  }
+
+  .mobileMenuLayer.isOpen .mobileMenuBackdrop {
+    opacity: 1;
+  }
+
+  .mobileMenuPanel {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    bottom: 12px;
+    display: flex;
+    width: min(390px, calc(100vw - 24px));
+    flex-direction: column;
+    padding: 28px clamp(22px, 7vw, 34px);
+    overflow-y: auto;
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 24px;
+    background: #f7f8f5;
+    box-shadow: 0 24px 80px rgb(0 0 0 / 20%);
+    box-sizing: border-box;
+    opacity: 0;
+    transform: translateX(24px) scale(0.98);
+    transition:
+      transform 320ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 240ms ease;
+  }
+
+  .mobileMenuLayer.isOpen .mobileMenuPanel {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+
+  .mobileMenuHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: clamp(48px, 12vh, 100px);
+    color: #647777;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+  }
+
+  .mobileMenuClose {
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #dfe5e2;
+    border-radius: 50%;
+    background: #fff;
+    color: #244d4d;
+    cursor: pointer;
+  }
+
+  .mobileMenuClose svg {
+    width: 21px;
+    height: 21px;
+  }
+
+  .mobileMenuPanel ul {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .mobileMenuPanel li {
+    border-bottom: 1px solid #dfe5e2;
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  .mobileMenuLayer.isOpen .mobileMenuPanel li {
+    animation: menuItemIn 360ms ease forwards;
+    animation-delay: calc(70ms + var(--item-index) * 55ms);
+  }
+
+  .mobileMenuPanel li a {
+    display: flex;
+    min-height: 76px;
+    align-items: center;
+    justify-content: space-between;
+    color: #193d3d;
+    font-size: clamp(28px, 8vw, 38px);
+    font-weight: 600;
+    letter-spacing: -0.05em;
+    text-decoration: none;
+  }
+
+  .mobileMenuPanel li a:focus-visible,
+  .mobileMenuClose:focus-visible,
+  .menuToggle:focus-visible {
+    outline: 3px solid #e69b45;
+    outline-offset: 3px;
+  }
+
+  .mobileMenuArrow {
+    color: #95a7a3;
+    font-size: 23px;
+    transition: color 180ms ease, transform 180ms ease;
+  }
+
+  .mobileMenuPanel li a:hover .mobileMenuArrow {
+    color: #e69b45;
+    transform: translate(3px, -3px);
+  }
+
+  .mobileMenuCaption {
+    margin: auto 0 4px;
+    padding-top: 40px;
+    color: #71817e;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+}
+
+@keyframes menuItemIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .headerLink_ul a,
+  .headerLink_ul a::after,
+  .mobileMenuBackdrop,
+  .mobileMenuPanel,
+  .mobileMenuArrow {
+    transition: none;
+  }
+
+  .searchPopover { animation: none; }
+
+  .mobileMenuLayer.isOpen .mobileMenuPanel li {
+    animation: none;
+    opacity: 1;
+    transform: none;
   }
 }

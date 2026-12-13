@@ -21,7 +21,7 @@ const GmailBox = () => {
 
   return (
     <>
-      <section>
+      <section id="contact" data-reveal>
         <div className="all_width">
           <div className="mainBoxGmail">
             <h5>

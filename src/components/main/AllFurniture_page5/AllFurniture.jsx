@@ -29,7 +29,7 @@ const AllFurniture = () => {
   ];
   return (
     <>
-      <section>
+      <section id="features" data-reveal>
         <div className="all_width">
           <h5 className="allFurniture_h5">All Furniture</h5>
 
@@ -47,9 +47,10 @@ const AllFurniture = () => {
 
           <div className="AllFurnitureMainBox">
             <img
+              key={imgWind}
               className="imgWind"
               src={categories.find((ell) => ell.name === imgWind)?.mainImg}
-              alt="#"
+              alt={`${imgWind} furniture`}
             />
 
             <div className="FurnitureCategory">
