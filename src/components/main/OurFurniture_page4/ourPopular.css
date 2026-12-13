@@ -28,7 +28,7 @@
 .renderCard {
   display: flex;
   flex-direction: column;
-  width: max-content;
+  width: min(100%, 380px);
 
   > img {
     max-width: 380px;
@@ -95,4 +95,18 @@
     max-width: 500px;
     width: 100%;
   }
+}
+
+@media (max-width: 700px) {
+  .mainOurPopularBox { margin-top: 72px; }
+  .textBox {
+    margin-top: 0;
+    padding: 0 4px;
+    > h5 { font-size: 28px; }
+    > p { font-size: 16px; line-height: 1.5; }
+  }
+  .furnitureBox { margin-top: 36px; gap: 24px; }
+  .renderCard { max-width: 380px; }
+  .rerdCompo { padding: 20px 16px; }
+  .rerdCompo2 > button { width: auto; min-width: 88px; min-height: 44px; padding: 0 10px; }
 }

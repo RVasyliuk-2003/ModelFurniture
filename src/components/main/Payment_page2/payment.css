@@ -17,7 +17,9 @@
 
   > img {
     width: auto;
-    height: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
   }
 }
 
@@ -26,5 +28,16 @@
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
+  }
+}
+
+@media (max-width: 700px) {
+  .paymentBox {
+    gap: 28px;
+    > h6 { margin-top: 72px; font-size: 26px; }
+  }
+  .paymentImg {
+    gap: 28px;
+    > img { max-width: min(38vw, 140px); max-height: 42px; }
   }
 }

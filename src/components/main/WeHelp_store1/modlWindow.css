@@ -18,6 +18,7 @@
   transform: translate(50%, -50%);
 
   width: 400px;
+  max-width: calc(100vw - 32px);
   height: 300px;
 
   border-radius: 20px;
@@ -25,7 +26,9 @@
   > input {
     padding: 8px 0px;
     border-radius: 5px;
-    width: 250px;
+    width: min(250px, calc(100% - 32px));
+    box-sizing: border-box;
+    min-height: 44px;
   }
 
   > button {
@@ -33,6 +36,7 @@
     padding: 8px 0px;
     border-radius: 5px;
     width: 160px;
+    min-height: 44px;
   }
 }
 
@@ -52,4 +56,13 @@
 
 .openModl {
   display: none;
+}
+
+@media (max-width: 480px) {
+  .modalBox {
+    height: auto;
+    min-height: 300px;
+    padding: 48px 16px 24px;
+    box-sizing: border-box;
+  }
 }
