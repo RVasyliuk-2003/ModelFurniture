@@ -10,7 +10,7 @@ import contact from "./Images/Frame42.png";
 const ourPopular = () => {
   return (
     <>
-      <section>
+      <section data-reveal>
         <div className="mainOurPopularBox all_width">
           <div className="textBox">
             <h5>Our Popular Furniture</h5>

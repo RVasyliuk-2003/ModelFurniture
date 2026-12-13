@@ -7,14 +7,14 @@ import star from "./images/star2.png";
 const OurCustomers = () => {
   return (
     <>
-      <section>
+      <section data-reveal>
         <div className="all_width">
 
           <div className="mainBoxCustomers ">
             <div className="img-layer">
               <div className="bg-circle"></div>
               <div className="img-wrap">
-                <img src={mainImg} />
+                <img src={mainImg} alt="Furniture in a living room" />
               </div>{" "}
             </div>
 

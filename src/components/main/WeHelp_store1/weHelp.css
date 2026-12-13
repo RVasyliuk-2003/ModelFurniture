@@ -1,6 +1,10 @@
 .mainBox {
   display: flex;
 
+  .heroImageReveal {
+    animation: heroImageEnter 1250ms cubic-bezier(0.18, 0.78, 0.24, 1) both;
+  }
+
   > img {
     max-width: 411px;
   }
@@ -40,14 +44,58 @@
   }
 }
 
+.heroTextReveal > * {
+  animation: heroTextEnter 760ms cubic-bezier(0.18, 0.78, 0.24, 1) both;
+}
+
+.heroTextReveal > :nth-child(1) { animation-delay: 180ms; }
+.heroTextReveal > :nth-child(2) { animation-delay: 320ms; }
+.heroTextReveal > :nth-child(3) { animation-delay: 460ms; }
+
+@keyframes heroImageEnter {
+  0% {
+    opacity: 0.35;
+    clip-path: inset(0 100% 0 0 round 2px);
+    filter: saturate(0.8) brightness(0.92);
+    transform: translateX(-22px) scale(1.06);
+  }
+  68% {
+    opacity: 1;
+    clip-path: inset(0 0 0 0 round 2px);
+    filter: saturate(1.04) brightness(1.02);
+    transform: translateX(0) scale(1.015);
+  }
+  100% {
+    clip-path: inset(0 0 0 0 round 2px);
+    filter: none;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes heroTextEnter {
+  from { opacity: 0; filter: blur(7px); transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (max-width: 1200px) {
   .mainBox {
-    padding-left: 30px;
-    padding-right: 30px;
+    padding-left: 0;
+    padding-right: 0;
   }
 }
 
 @media (max-width: 1000px) {
+  .mainBox > img {
+    width: 40%;
+    object-fit: cover;
+  }
+
+  .rigthInfoBox {
+    width: 60%;
+    box-sizing: border-box;
+    padding: 60px 40px;
+  }
+
   .rigthInfoBox_children {
     > h1 {
       font-size: 48px;
@@ -75,7 +123,7 @@
 
   .rigthInfoBox {
     width: 100%;
-    padding: 100px 50px 130px 100px;
+    padding: 40px 24px;
     background-color: #154444;
     box-sizing: border-box;
 
@@ -84,12 +132,23 @@
 
   .rigthInfoBox_children {
     > h1 {
-      font-size: 40px;
+      font-size: clamp(32px, 8vw, 40px);
       color: white;
     }
 
     > p {
       font-size: 16px;
     }
+  }
+}
+
+@media (max-width: 400px) {
+  .rigthInfoBox_children > p { line-height: 1.5; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mainBox .heroImageReveal,
+  .heroTextReveal > * {
+    animation: none;
   }
 }

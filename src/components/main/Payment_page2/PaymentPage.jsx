@@ -12,7 +12,7 @@ import stripe from "./Images/Frame63.png";
 const PaymentPage = () => {
   return (
     <>
-      <div className="paymentBox all_width">
+      <div className="paymentBox all_width" data-reveal>
         <h6>Trusted by 20,000+ companies</h6>
 
         <div className="paymentImg">
